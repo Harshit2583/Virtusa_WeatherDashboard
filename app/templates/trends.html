@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="hero mb-3">
+    <div class="d-flex justify-content-between align-items-end flex-wrap gap-3">
+      <div>
+        <p class="muted text-uppercase small mb-2">Pattern Intelligence</p>
+        <h1 class="hero-title mb-1">Weather Trends Explorer</h1>
+        <div class="muted">Visualize temperature and humidity trajectories from your historical weather records.</div>
+      </div>
+      <div class="d-flex gap-2 align-items-end">
+        <div>
+          <label class="form-label">City</label>
+          <input id="cityInput" class="form-control" value="{{ default_city }}" />
+        </div>
+        <div>
+          <label class="form-label">Days</label>
+          <select id="daysSelect" class="form-select">
+            <option value="3">3</option>
+            <option value="7" selected>7</option>
+            <option value="14">14</option>
+            <option value="30">30</option>
+            <option value="60">60</option>
+          </select>
+        </div>
+        <div class="pb-1">
+          <button id="loadBtn" class="btn btn-primary px-4">Load</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="errorBox" class="alert alert-danger mt-3 d-none"></div>
+
+  <div class="row g-3 mt-1">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-body chart-shell">
+          <canvas id="tempChart" height="110"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="col-12">
+      <div class="card">
+        <div class="card-body chart-shell">
+          <canvas id="humChart" height="110"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  window.PAGE = "trends";
+</script>
+{% endblock %}
+
